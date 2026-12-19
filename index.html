@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>World Atlas — 互動式歷史與地理 3D/2D 模擬地圖</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%230d1b2a' stroke='%23d4a853' stroke-width='2'/><ellipse cx='16' cy='16' rx='6' ry='14' fill='none' stroke='%23d4a853' stroke-width='1.5'/><line x1='2' y1='16' x2='30' y2='16' stroke='%23d4a853' stroke-width='1.5'/></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5/dist/maplibre-gl.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <!-- 地圖主容器 -->
+  <div id="map" aria-label="互動式世界地圖"></div>
+
+  <!-- 頂部導覽與切換列 -->
+  <header class="top-bar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+          <circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="1.6" />
+          <ellipse cx="14" cy="14" rx="5.5" ry="12" stroke="currentColor" stroke-width="1.3" />
+          <path d="M2.5 14h23M4.5 8.5h19M4.5 19.5h19" stroke="currentColor" stroke-width="1.1" opacity="0.7" />
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>WORLD ATLAS</h1>
+        <span class="brand-sub">互動式歷史與地理模擬地圖</span>
+      </div>
+    </div>
+
+    <div class="control-groups">
+      <!-- 歷史 / 地理 模式切換 -->
+      <div class="segmented-control" role="tablist" aria-label="地圖模式">
+        <button id="btn-mode-history" class="seg-btn active" role="tab" aria-selected="true" data-mode="history">
+          <span class="dot dot-gold"></span>歷史版圖
+        </button>
+        <button id="btn-mode-geography" class="seg-btn" role="tab" aria-selected="false" data-mode="geography">
+          <span class="dot dot-teal"></span>自然地理
+        </button>
+      </div>
+
+      <!-- 3D 地球 / 2D 平面 投影切換 -->
+      <div class="segmented-control" role="group" aria-label="投影模式">
+        <button id="btn-proj-globe" class="seg-btn active" aria-pressed="true" data-projection="globe">
+          3D 地球
+        </button>
+        <button id="btn-proj-mercator" class="seg-btn" aria-pressed="false" data-projection="mercator">
+          2D 平面
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 側邊資訊欄容器 -->
+  <aside id="side-panel" class="side-panel" aria-label="圖層與政權資訊">
+    <div class="panel-header">
+      <div>
+        <div class="panel-eyebrow" id="panel-eyebrow">歷史切片</div>
+        <h2 class="panel-title" id="panel-era-title">載入中…</h2>
+      </div>
+      <button id="btn-toggle-panel" class="icon-btn" title="收合／展開側邊欄" aria-label="收合／展開側邊欄">
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none">
+          <path d="M12.5 5L7.5 10L12.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="panel-body">
+      <!-- 歷史模式內容 -->
+      <div id="panel-history-content">
+        <p class="era-desc" id="panel-era-desc">
+          拖曳下方年代滑桿切換不同歷史時期，滑鼠移至地圖版圖上可檢視政權名稱與疆界精度標註。
+        </p>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">記錄年份</span>
+            <span class="stat-value" id="stat-year">--</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">政權／區域數</span>
+            <span class="stat-value" id="stat-polities">--</span>
+          </div>
+        </div>
+
+        <label class="filter-toggle" for="toggle-dim-low-precision" title="將疆界精度等級 1 的細碎／推估區塊淡化，讓密集重疊區域（如 1492 美洲）更容易閱讀">
+          <input type="checkbox" id="toggle-dim-low-precision" />
+          <span>淡化精度等級 1 的細碎區塊</span>
+        </label>
+
+        <!-- 階段二：歷史深度學習模組掛鉤容器 -->
+        <div id="extras-events-section" class="extras-section"></div>
+        <div id="extras-comparison-section" class="extras-section"></div>
+        <div id="extras-routes-section" class="extras-section"></div>
+
+        <div class="selected-section">
+          <div class="section-label">焦點政權（滑鼠懸停或點擊）</div>
+          <div id="focused-polity" class="focused-polity empty">
+            將滑鼠移至任意歷史版圖上查看詳情
+          </div>
+        </div>
+
+        <div class="legend-section">
+          <div class="section-label">本時期主要勢力（前 10 項）</div>
+          <ul id="polity-list" class="polity-list"></ul>
+        </div>
+      </div>
+
+      <!-- 自然地理模式內容（階段三：由 js/geography.js 渲染） -->
+      <div id="panel-geography-content" class="hidden"></div>
+    </div>
+  </aside>
+
+  <!-- 自然地理模式浮動圖層切換列 -->
+  <div id="geo-layer-bar" class="geo-layer-bar hidden" role="toolbar" aria-label="自然地理圖層切換">
+    <div class="geo-bar-group" role="group" aria-label="基礎圖層">
+      <button class="geo-bar-btn active" data-geo-layer="terrain" aria-pressed="true">⛰ 地形</button>
+      <button class="geo-bar-btn" data-geo-layer="climate" aria-pressed="false">🌍 柯本氣候</button>
+      <button class="geo-bar-btn" data-geo-layer="temperature" aria-pressed="false">🌡 季節溫度</button>
+    </div>
+
+    <div id="geo-season-bar" class="geo-bar-group geo-season-bar hidden" role="group" aria-label="季節選擇">
+      <button class="geo-bar-btn geo-bar-season-btn" data-geo-season="spring" aria-pressed="false">春</button>
+      <button class="geo-bar-btn geo-bar-season-btn active" data-geo-season="summer" aria-pressed="true">夏</button>
+      <button class="geo-bar-btn geo-bar-season-btn" data-geo-season="autumn" aria-pressed="false">秋</button>
+      <button class="geo-bar-btn geo-bar-season-btn" data-geo-season="winter" aria-pressed="false">冬</button>
+    </div>
+
+    <button id="btn-bar-tectonic" class="geo-bar-btn geo-bar-tectonic" aria-pressed="false" title="切換全球板塊邊界與火山地震帶疊加">
+      <span class="tectonic-dot"></span>板塊與地震帶
+    </button>
+  </div>
+
+  <!-- 滑鼠懸停浮動提示卡 -->
+  <div id="hover-tooltip" class="hover-tooltip hidden" role="tooltip">
+    <div class="tooltip-header">
+      <span class="tooltip-swatch" id="tooltip-swatch"></span>
+      <span class="tooltip-name" id="tooltip-name"></span>
+    </div>
+    <div class="tooltip-meta" id="tooltip-meta"></div>
+  </div>
+
+  <!-- 載入指示器 -->
+  <div id="loading-indicator" class="loading-indicator hidden" aria-live="polite">
+    <span class="spinner"></span>
+    <span id="loading-text">載入歷史圖層…</span>
+  </div>
+
+  <!-- 底部年代滑桿與資料來源列 -->
+  <footer class="bottom-dock" id="history-dock">
+    <div class="timeline-row">
+      <button id="btn-prev-era" class="step-btn" title="上一個年代" aria-label="上一個年代">◀</button>
+      <div class="timeline-track-wrap">
+        <div class="timeline-header">
+          <span class="timeline-current-year" id="timeline-year-label">--</span>
+          <span class="timeline-current-note" id="timeline-era-name"></span>
+        </div>
+        <input
+          type="range"
+          id="era-slider"
+          class="era-slider"
+          min="0"
+          max="11"
+          step="1"
+          value="5"
+          aria-label="歷史年代滑桿"
+        />
+        <div id="era-ticks" class="era-ticks" aria-hidden="true"></div>
+      </div>
+      <button id="btn-next-era" class="step-btn" title="下一個年代" aria-label="下一個年代">▶</button>
+    </div>
+
+    <div class="attribution-row">
+      <span id="history-attribution-text">
+        歷史疆界資料來源：<a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener">aourednik/historical-basemaps</a> (CC BY 4.0) ｜ 現代底圖：Natural Earth (Public Domain)
+      </span>
+      <span id="geo-attribution-text" class="hidden">
+        地理資料來源：Natural Earth 1:50m (Public Domain) ｜ Beck et al. (2023) Köppen-Geiger (CC BY 4.0) ｜ CHELSA v2.1 1981–2010（CC0 1.0，Karger et al. / WSL）｜ fraxen/tectonicplates PB2002 (ODC-BY 1.0)
+      </span>
+      <span class="disclaimer" id="footer-disclaimer">※ 古代疆界多為學界推估示意，不代表精確國界。</span>
+    </div>
+  </footer>
+
+  <!-- file:// 直接雙擊開啟防呆提示卡 -->
+  <div id="file-protocol-overlay" class="file-protocol-overlay hidden" role="alertdialog" aria-modal="true" aria-labelledby="file-warning-title">
+    <div class="file-protocol-card">
+      <div class="file-warning-badge">本機伺服器提示</div>
+      <h2 id="file-warning-title">請透過本機伺服器開啟 World Atlas</h2>
+      <p>
+        偵測到您目前以 <code>file://</code> 方式直接雙擊開啟 <code>index.html</code>。由於瀏覽器安全性限制（CORS），離線歷史版圖與中文對照資料無法在 <code>file://</code> 模式下讀取。
+      </p>
+      <div class="file-warning-steps">
+        <div class="file-warning-step">
+          <strong>方式一：</strong>在專案資料夾雙擊執行 <code>啟動地圖.bat</code>
+        </div>
+        <div class="file-warning-step">
+          <strong>方式二：</strong>開啟終端機並執行以下指令：
+          <pre><code>python -m http.server 8765</code></pre>
+          接著在瀏覽器開啟 <code>http://localhost:8765</code>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    if (window.location.protocol === "file:") {
+      var overlay = document.getElementById("file-protocol-overlay");
+      if (overlay) overlay.classList.remove("hidden");
+      var titleEl = document.getElementById("panel-era-title");
+      if (titleEl) titleEl.textContent = "需以本機伺服器開啟";
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5/dist/maplibre-gl.js"></script>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

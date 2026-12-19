@@ -1,0 +1,117 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "日本／台灣板塊交界",
+        "sub": "歐亞板塊 × 菲律賓海板塊 × 太平洋板塊",
+        "btype": "convergent",
+        "desc": "西太平洋強烈聚合隱沒帶，造就台灣造山帶、琉球海溝與日本列島頻繁地震與火山活動。"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.5,
+          27.5
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "喜馬拉雅山脈",
+        "sub": "印度板塊 × 歐亞板塊（大陸碰撞）",
+        "btype": "convergent",
+        "desc": "印度板塊持續向北推擠歐亞板塊，隆起世界屋脊青藏高原與最高峰聖母峰。"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          86.9,
+          28.2
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "安第斯山脈",
+        "sub": "納斯卡板塊 × 南美洲板塊（隱沒帶）",
+        "btype": "convergent",
+        "desc": "海洋板塊隱沒至南美大陸之下，形成全球最長陸上山脈與活躍火山帶。"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.5,
+          -22.0
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "環太平洋火環帶",
+        "sub": "全球約 75% 活火山與 90% 地震帶",
+        "btype": "convergent",
+        "desc": "環繞太平洋周緣長達 4 萬公里的海溝與火山弧帶，地殼運動最為劇烈。"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          155.0,
+          44.0
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "環太平洋火環帶（東緣）",
+        "sub": "北美與中美西岸火山地震帶",
+        "btype": "transform",
+        "desc": "涵蓋聖安德烈亞斯錯動斷層與喀斯喀特火山弧，地震活動頻繁。"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -120.5,
+          36.5
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "大西洋中洋脊",
+        "sub": "張裂型板塊邊界（海底擴張）",
+        "btype": "divergent",
+        "desc": "岩漿沿海底裂谷湧出形成新海洋地殼，推動美洲與歐非大陸緩慢分離。"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -30.0,
+          26.0
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "東非大裂谷",
+        "sub": "非洲大陸張裂帶",
+        "btype": "divergent",
+        "desc": "正在進行中的大陸板塊張裂構造，沿線分布火山與狹長斷層湖泊。"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.5,
+          -2.5
+        ]
+      }
+    }
+  ]
+}

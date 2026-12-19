@@ -1,0 +1,124 @@
+{
+  "eras": [
+    {
+      "year": -500,
+      "file": "world_bc500.geojson",
+      "label": "公元前 500 年",
+      "short": "500 BCE",
+      "eraName": "軸心時代與波斯帝國",
+      "featureCount": 189,
+      "polityCount": 75,
+      "sizeBytes": 236687
+    },
+    {
+      "year": 100,
+      "file": "world_100.geojson",
+      "label": "公元 100 年",
+      "short": "100",
+      "eraName": "羅馬和平與東漢帝國",
+      "featureCount": 412,
+      "polityCount": 85,
+      "sizeBytes": 335402
+    },
+    {
+      "year": 600,
+      "file": "world_600.geojson",
+      "label": "公元 600 年",
+      "short": "600",
+      "eraName": "拜占庭、薩珊波斯與隋朝",
+      "featureCount": 204,
+      "polityCount": 84,
+      "sizeBytes": 263654
+    },
+    {
+      "year": 1000,
+      "file": "world_1000.geojson",
+      "label": "公元 1000 年",
+      "short": "1000",
+      "eraName": "北宋、遼與中世紀歐洲",
+      "featureCount": 262,
+      "polityCount": 130,
+      "sizeBytes": 301049
+    },
+    {
+      "year": 1279,
+      "file": "world_1279.geojson",
+      "label": "公元 1279 年",
+      "short": "1279",
+      "eraName": "元朝統一與蒙古帝國極盛",
+      "featureCount": 246,
+      "polityCount": 114,
+      "sizeBytes": 283550
+    },
+    {
+      "year": 1492,
+      "file": "world_1492.geojson",
+      "label": "公元 1492 年",
+      "short": "1492",
+      "eraName": "大航海時代開端與明朝",
+      "featureCount": 1943,
+      "polityCount": 1308,
+      "sizeBytes": 1039878
+    },
+    {
+      "year": 1600,
+      "file": "world_1600.geojson",
+      "label": "公元 1600 年",
+      "short": "1600",
+      "eraName": "鄂圖曼、莫臥兒與早期殖民",
+      "featureCount": 818,
+      "polityCount": 621,
+      "sizeBytes": 547423
+    },
+    {
+      "year": 1815,
+      "file": "world_1815.geojson",
+      "label": "公元 1815 年",
+      "short": "1815",
+      "eraName": "維也納會議與拿破崙戰後",
+      "featureCount": 437,
+      "polityCount": 317,
+      "sizeBytes": 450005
+    },
+    {
+      "year": 1914,
+      "file": "world_1914.geojson",
+      "label": "公元 1914 年",
+      "short": "1914",
+      "eraName": "第一次世界大戰前夕",
+      "featureCount": 178,
+      "polityCount": 144,
+      "sizeBytes": 351230
+    },
+    {
+      "year": 1938,
+      "file": "world_1938.geojson",
+      "label": "公元 1938 年",
+      "short": "1938",
+      "eraName": "第二次世界大戰前夕",
+      "featureCount": 252,
+      "polityCount": 171,
+      "sizeBytes": 386652
+    },
+    {
+      "year": 1945,
+      "file": "world_1945.geojson",
+      "label": "公元 1945 年",
+      "short": "1945",
+      "eraName": "二戰結束與冷戰序幕",
+      "featureCount": 229,
+      "polityCount": 185,
+      "sizeBytes": 371713
+    },
+    {
+      "year": 2000,
+      "file": "world_2000.geojson",
+      "label": "公元 2000 年",
+      "short": "2000",
+      "eraName": "千禧年現代世界格局",
+      "featureCount": 239,
+      "polityCount": 194,
+      "sizeBytes": 395485
+    }
+  ]
+}
